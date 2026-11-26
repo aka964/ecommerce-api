@@ -4,7 +4,7 @@ using ECommerce.Application.Abstractions;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
 
-namespace ECommerce.Infrastructure.Email;
+namespace ECommerce.Infrastructure.Mailing;
 
 public sealed class SmtpOptions
 {

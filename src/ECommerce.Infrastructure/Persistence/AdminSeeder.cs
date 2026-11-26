@@ -37,7 +37,9 @@ public static partial class DatabaseSetup
 
         db.Users.Add(admin);
         await db.SaveChangesAsync(cancellationToken);
-        LogAdminCreated(scope.ServiceProvider.GetRequiredService<ILoggerFactory>().CreateLogger("Seed"));
+
+        var logger = scope.ServiceProvider.GetRequiredService<ILoggerFactory>().CreateLogger("Seed");
+        LogAdminCreated(logger);
     }
 
     [LoggerMessage(Level = LogLevel.Information, Message = "Created the initial administrator account")]

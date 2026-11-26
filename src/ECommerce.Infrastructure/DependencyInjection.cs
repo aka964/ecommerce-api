@@ -1,6 +1,6 @@
 using ECommerce.Application.Abstractions;
 using ECommerce.Infrastructure.Auth;
-using ECommerce.Infrastructure.Email;
+using ECommerce.Infrastructure.Mailing;
 using ECommerce.Infrastructure.Messaging;
 using ECommerce.Infrastructure.Payments;
 using ECommerce.Infrastructure.Persistence;

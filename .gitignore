@@ -7,3 +7,4 @@ TestResults/
 coverage/
 .env
 appsettings.*.local.json
+.vscode/

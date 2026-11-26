@@ -78,7 +78,7 @@ if (app.Environment.IsDevelopment())
     app.MapOpenApi();
     app.MapScalarApiReference();
     await DatabaseSetup.MigrateAsync(app.Services);
-    await DatabaseSetup.SeedAdminAsync(app.Services);
+    await DatabaseSetup.SeedAdminAsync(app.Services, app.Configuration);
 }
 
 app.MapHealthChecks("/health");

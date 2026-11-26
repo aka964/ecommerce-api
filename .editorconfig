@@ -1,0 +1,5 @@
+root = true
+
+# EF Core migrations are generated: keep analyzers out of them.
+[**/Migrations/*.cs]
+generated_code = true

@@ -30,7 +30,7 @@ internal sealed class BrandRepository(AppDbContext db) : IBrandRepository
         db.Brands.FirstOrDefaultAsync(b => b.Id == id, cancellationToken);
 
     public Task<bool> NameExistsAsync(string name, BrandId? except, CancellationToken cancellationToken) =>
-        db.Brands.AnyAsync(b => b.Name.ToLower() == name.ToLower() && (except == null || b.Id != except), cancellationToken);
+        db.Brands.AnyAsync(b => b.Name == name && (except == null || b.Id != except), cancellationToken);
 
     public Task<bool> HasProductsAsync(BrandId id, CancellationToken cancellationToken) =>
         db.Products.AnyAsync(p => p.BrandId == id, cancellationToken);
@@ -46,7 +46,7 @@ internal sealed class CategoryRepository(AppDbContext db) : ICategoryRepository
         db.Categories.FirstOrDefaultAsync(c => c.Id == id, cancellationToken);
 
     public Task<bool> NameExistsAsync(string name, CategoryId? except, CancellationToken cancellationToken) =>
-        db.Categories.AnyAsync(c => c.Name.ToLower() == name.ToLower() && (except == null || c.Id != except), cancellationToken);
+        db.Categories.AnyAsync(c => c.Name == name && (except == null || c.Id != except), cancellationToken);
 
     public Task<bool> HasProductsAsync(CategoryId id, CancellationToken cancellationToken) =>
         db.Products.AnyAsync(p => p.CategoryId == id, cancellationToken);

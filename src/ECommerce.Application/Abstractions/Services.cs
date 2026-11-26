@@ -9,9 +9,17 @@ public interface ICurrentUser
     /// <summary>Null for anonymous callers.</summary>
     UserId? Id { get; }
     bool IsAdmin { get; }
+}
 
-    /// <summary>The signed-in user's id; throws if the endpoint forgot to require authentication.</summary>
-    UserId RequiredId => Id ?? throw new InvalidOperationException("This operation requires an authenticated user.");
+public static class CurrentUserExtensions
+{
+    // An extension member rather than a default interface member, so a fake or another
+    // implementation can never return a different value from Id.
+    extension(ICurrentUser user)
+    {
+        /// <summary>The signed-in user's id; throws if the endpoint forgot to require authentication.</summary>
+        public UserId RequiredId => user.Id ?? throw new InvalidOperationException("This operation requires an authenticated user.");
+    }
 }
 
 public interface IPasswordHasher

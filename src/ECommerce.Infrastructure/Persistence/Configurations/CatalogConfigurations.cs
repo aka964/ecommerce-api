@@ -10,7 +10,8 @@ internal sealed class BrandConfiguration : IEntityTypeConfiguration<Brand>
     {
         builder.HasKey(b => b.Id);
         builder.Property(b => b.Id).ValueGeneratedNever();
-        builder.Property(b => b.Name).HasMaxLength(Brand.NameMaxLength);
+        // citext: "Nike" and "nike" are the same brand, for lookups and for the unique index.
+        builder.Property(b => b.Name).HasColumnType("citext").HasMaxLength(Brand.NameMaxLength);
         builder.HasIndex(b => b.Name).IsUnique();
         builder.Ignore(b => b.DomainEvents);
     }
@@ -22,7 +23,7 @@ internal sealed class CategoryConfiguration : IEntityTypeConfiguration<Category>
     {
         builder.HasKey(c => c.Id);
         builder.Property(c => c.Id).ValueGeneratedNever();
-        builder.Property(c => c.Name).HasMaxLength(Category.NameMaxLength);
+        builder.Property(c => c.Name).HasColumnType("citext").HasMaxLength(Category.NameMaxLength);
         builder.HasIndex(c => c.Name).IsUnique();
         builder.Ignore(c => c.DomainEvents);
     }
