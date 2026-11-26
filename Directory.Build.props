@@ -1,0 +1,13 @@
+<Project>
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <LangVersion>latest</LangVersion>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <AnalysisLevel>latest-recommended</AnalysisLevel>
+    <EnforceCodeStyleInBuild>true</EnforceCodeStyleInBuild>
+    <!-- CA1716/CA1711: clash with domain naming. CA1848: hot-path logging. CA1000: static factories on Result<T> are the point of the type. -->
+    <NoWarn>$(NoWarn);CA1716;CA1711;CA1848;CA1515;CA1000</NoWarn>
+  </PropertyGroup>
+</Project>
