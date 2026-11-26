@@ -17,7 +17,7 @@ jobs:
       - run: dotnet build ECommerce.slnx --no-restore -c Release
       - name: Check the migrations match the model
         run: |
-          dotnet tool install --global dotnet-ef
+          dotnet tool install --global dotnet-ef --version "10.*"
           dotnet ef migrations has-pending-model-changes -p src/ECommerce.Infrastructure -s src/ECommerce.Api
       # Integration tests start PostgreSQL and RabbitMQ with Testcontainers (Docker is on the runner).
       - run: dotnet test ECommerce.slnx --no-build -c Release --collect "XPlat Code Coverage"
